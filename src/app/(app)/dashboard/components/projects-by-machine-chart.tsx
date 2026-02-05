@@ -1,6 +1,6 @@
 "use client";
 
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip } from "recharts";
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip, Cell } from "recharts";
 import {
   Card,
   CardContent,
@@ -18,6 +18,14 @@ interface ProjectsByMachineChartProps {
   data: ImprovementProject[];
 }
 
+const barColors = [
+    "hsl(var(--chart-1))",
+    "hsl(var(--chart-2))",
+    "hsl(var(--chart-3))",
+    "hsl(var(--chart-4))",
+    "hsl(var(--chart-5))",
+]
+
 export function ProjectsByMachineChart({ data }: ProjectsByMachineChartProps) {
     const chartData = data.reduce((acc, project) => {
     const machineName = project.machineName.split(' - ')[0];
@@ -33,7 +41,6 @@ export function ProjectsByMachineChart({ data }: ProjectsByMachineChartProps) {
   const chartConfig = {
     count: {
       label: "Projects",
-      color: "hsl(var(--chart-2))",
     },
   };
 
@@ -60,7 +67,11 @@ export function ProjectsByMachineChart({ data }: ProjectsByMachineChartProps) {
               cursor={false} 
               content={<ChartTooltipContent />} 
             />
-            <Bar dataKey="count" fill="var(--color-count)" radius={4} />
+            <Bar dataKey="count" radius={4}>
+                {chartData.map((entry, index) => (
+                    <Cell key={`cell-${entry.machineName}`} fill={barColors[index % barColors.length]} />
+                ))}
+            </Bar>
           </BarChart>
         </ChartContainer>
       </CardContent>
