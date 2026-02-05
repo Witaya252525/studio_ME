@@ -41,6 +41,8 @@ export default function DowntimePage() {
   const [incidents, setIncidents] = React.useState<DowntimeIncident[]>(initialIncidents);
   const [isCreateDialogOpen, setCreateDialogOpen] = React.useState(false);
   const [machineFilter, setMachineFilter] = React.useState("");
+  const [currentPage, setCurrentPage] = React.useState(1);
+  const incidentsPerPage = 20;
 
   const handleAddIncident = (values: z.infer<typeof formSchema>) => {
     const { pictureBefore, pictureAfter, ...otherValues } = values;
@@ -52,11 +54,28 @@ export default function DowntimePage() {
     };
     setIncidents([newIncident, ...incidents]);
     setCreateDialogOpen(false);
+    setCurrentPage(1);
+  };
+
+  const handleFilterChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setMachineFilter(e.target.value);
+    setCurrentPage(1);
   };
 
   const filteredIncidents = incidents.filter((incident) =>
     incident.machineType.toLowerCase().includes(machineFilter.toLowerCase())
   );
+
+  const totalPages = Math.ceil(filteredIncidents.length / incidentsPerPage);
+  const indexOfLastIncident = currentPage * incidentsPerPage;
+  const indexOfFirstIncident = indexOfLastIncident - incidentsPerPage;
+  const currentIncidents = filteredIncidents.slice(indexOfFirstIncident, indexOfLastIncident);
+
+  const handlePageChange = (page: number) => {
+    if (page > 0 && page <= totalPages) {
+      setCurrentPage(page);
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -66,7 +85,7 @@ export default function DowntimePage() {
           <Input
             placeholder="Filter by machine..."
             value={machineFilter}
-            onChange={(e) => setMachineFilter(e.target.value)}
+            onChange={handleFilterChange}
             className="w-full md:w-64"
           />
           <Dialog open={isCreateDialogOpen} onOpenChange={setCreateDialogOpen}>
@@ -101,7 +120,7 @@ export default function DowntimePage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {filteredIncidents.map((incident) => (
+            {currentIncidents.map((incident) => (
               <TableRow key={incident.id}>
                 <TableCell>{incident.date}</TableCell>
                 <TableCell>
@@ -123,7 +142,7 @@ export default function DowntimePage() {
                         data-ai-hint="machine breakdown"
                       />
                     </DialogTrigger>
-                    <DialogContent className="max-w-md p-2 sm:max-w-[40vw]">
+                    <DialogContent className="p-2 sm:max-w-[24vw]">
                       <DialogHeader>
                         <DialogTitle className="sr-only">Before Maintenance</DialogTitle>
                         <DialogDescription className="sr-only">Image of {incident.machineType} on Line {incident.lineNumber} before maintenance.</DialogDescription>
@@ -148,7 +167,7 @@ export default function DowntimePage() {
                         data-ai-hint="machine repaired"
                       />
                     </DialogTrigger>
-                    <DialogContent className="max-w-md p-2 sm:max-w-[40vw]">
+                    <DialogContent className="p-2 sm:max-w-[24vw]">
                       <DialogHeader>
                         <DialogTitle className="sr-only">After Maintenance</DialogTitle>
                         <DialogDescription className="sr-only">Image of {incident.machineType} on Line {incident.lineNumber} after maintenance.</DialogDescription>
@@ -176,6 +195,29 @@ export default function DowntimePage() {
           </TableBody>
         </Table>
       </div>
+      {totalPages > 1 && (
+        <div className="flex items-center justify-end space-x-2 py-4">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => handlePageChange(currentPage - 1)}
+            disabled={currentPage === 1}
+          >
+            Previous
+          </Button>
+          <span className="text-sm text-muted-foreground">
+            Page {currentPage} of {totalPages}
+          </span>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => handlePageChange(currentPage + 1)}
+            disabled={currentPage === totalPages}
+          >
+            Next
+          </Button>
+        </div>
+      )}
     </div>
   );
 }
