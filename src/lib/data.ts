@@ -55,8 +55,8 @@ export const improvementProjects: ImprovementProject[] = [
       { date: '2024-07-01', details: 'Motors ordered from supplier.' },
       { date: '2024-07-20', details: 'Installation in progress.' },
     ],
-    picturesBefore: ['https://picsum.photos/seed/101/600/400', 'https://picsum.photos/seed/113/600/400'],
-    picturesAfter: ['https://picsum.photos/seed/103/600/400', 'https://picsum.photos/seed/114/600/400'],
+    picturesBefore: ['https://picsum.photos/seed/101/600/400', 'https://picsum.photos/seed/113/600/400', 'https://picsum.photos/seed/125/600/400', 'https://picsum.photos/seed/126/600/400'],
+    picturesAfter: ['https://picsum.photos/seed/103/600/400', 'https://picsum.photos/seed/114/600/400', 'https://picsum.photos/seed/127/600/400', 'https://picsum.photos/seed/128/600/400'],
   },
   {
     id: 'PROJ02',
@@ -65,8 +65,8 @@ export const improvementProjects: ImprovementProject[] = [
     description: 'Install new light curtains and safety cage to meet updated safety regulations.',
     status: 'Implement',
     progress: [{ date: '2024-05-10', details: 'Design and implementation completed.' }],
-    picturesBefore: ['https://picsum.photos/seed/102/600/400', 'https://picsum.photos/seed/115/600/400'],
-    picturesAfter: ['https://picsum.photos/seed/104/600/400', 'https://picsum.photos/seed/116/600/400'],
+    picturesBefore: ['https://picsum.photos/seed/102/600/400', 'https://picsum.photos/seed/115/600/400', 'https://picsum.photos/seed/129/600/400', 'https://picsum.photos/seed/130/600/400'],
+    picturesAfter: ['https://picsum.photos/seed/104/600/400', 'https://picsum.photos/seed/116/600/400', 'https://picsum.photos/seed/131/600/400', 'https://picsum.photos/seed/132/600/400'],
   },
   {
     id: 'PROJ03',
@@ -75,8 +75,8 @@ export const improvementProjects: ImprovementProject[] = [
     description: 'Develop and implement a vibration analysis program to predict spindle bearing failures.',
     status: 'Design Phase',
     progress: [{ date: '2024-07-18', details: 'Initial sensor selection and data collection strategy.' }],
-    picturesBefore: ['https://picsum.photos/seed/117/600/400', 'https://picsum.photos/seed/118/600/400'],
-    picturesAfter: ['https://picsum.photos/seed/119/600/400', 'https://picsum.photos/seed/120/600/400'],
+    picturesBefore: ['https://picsum.photos/seed/117/600/400', 'https://picsum.photos/seed/118/600/400', 'https://picsum.photos/seed/133/600/400', 'https://picsum.photos/seed/134/600/400'],
+    picturesAfter: ['https://picsum.photos/seed/119/600/400', 'https://picsum.photos/seed/120/600/400', 'https://picsum.photos/seed/135/600/400', 'https://picsum.photos/seed/136/600/400'],
   },
   {
     id: 'PROJ04',
@@ -85,7 +85,7 @@ export const improvementProjects: ImprovementProject[] = [
     description: 'Optimize wrapping process to reduce plastic film usage by 10%.',
     status: 'On evaluation',
     progress: [{ date: '2024-07-05', details: 'Trial run completed, data being analyzed.' }],
-    picturesBefore: ['https://picsum.photos/seed/121/600/400', 'https://picsum.photos/seed/122/600/400'],
-    picturesAfter: ['https://picsum.photos/seed/123/600/400', 'https://picsum.photos/seed/124/600/400'],
+    picturesBefore: ['https://picsum.photos/seed/121/600/400', 'https://picsum.photos/seed/122/600/400', 'https://picsum.photos/seed/137/600/400', 'https://picsum.photos/seed/138/600/400'],
+    picturesAfter: ['https://picsum.photos/seed/123/600/400', 'https://picsum.photos/seed/124/600/400', 'https://picsum.photos/seed/139/600/400', 'https://picsum.photos/seed/140/600/400'],
   },
 ];

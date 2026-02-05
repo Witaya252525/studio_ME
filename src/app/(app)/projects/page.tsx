@@ -34,8 +34,18 @@ export default function ProjectsPage() {
       id: `PROJ${Date.now()}`,
       ...otherValues,
       progress: [],
-      picturesBefore: [],
-      picturesAfter: [],
+      picturesBefore: [
+        'https://picsum.photos/seed/new-proj-before-1/600/400',
+        'https://picsum.photos/seed/new-proj-before-2/600/400',
+        'https://picsum.photos/seed/new-proj-before-3/600/400',
+        'https://picsum.photos/seed/new-proj-before-4/600/400',
+      ],
+      picturesAfter: [
+        'https://picsum.photos/seed/new-proj-after-1/600/400',
+        'https://picsum.photos/seed/new-proj-after-2/600/400',
+        'https://picsum.photos/seed/new-proj-after-3/600/400',
+        'https://picsum.photos/seed/new-proj-after-4/600/400',
+      ],
     };
     setProjects([newProject, ...projects]);
     setCreateDialogOpen(false);
