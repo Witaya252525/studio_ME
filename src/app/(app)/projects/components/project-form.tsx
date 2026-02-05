@@ -67,7 +67,6 @@ export function ProjectForm({ project, onFinish }: ProjectFormProps) {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
     toast({
       title: project ? "Project Updated" : "Project Created",
       description: `The project "${values.machineName}" has been successfully saved.`,

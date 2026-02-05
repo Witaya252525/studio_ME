@@ -78,7 +78,8 @@ export function ProjectCard({
     
     const updatedProgress = [...project.progress];
     if (newProgressUpdate && newProgressUpdate.trim() !== '') {
-        updatedProgress.push({
+        // Add new update to the beginning of the array
+        updatedProgress.unshift({
             date: new Date().toISOString().split('T')[0],
             details: newProgressUpdate,
         });
@@ -192,10 +193,8 @@ export function ProjectCard({
           <h4 className="text-sm font-semibold mb-2">Progress Updates</h4>
           {project.progress.length > 0 ? (
             <ul className="list-disc space-y-1 pl-5 text-sm text-muted-foreground">
-              {[...project.progress]
-                .reverse()
-                .map((update, index) => (
-                  <li key={index}>
+              {project.progress.map((update, index) => (
+                  <li key={`${update.date}-${index}`}>
                     <span className="font-medium text-foreground">{update.date}:</span> {update.details}
                   </li>
                 ))}
