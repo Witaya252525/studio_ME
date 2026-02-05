@@ -12,7 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { BrainCircuit, Loader, Bot, Wrench, Lightbulb } from "lucide-radix";
+import { BrainCircuit, Loader, Bot, Wrench, Lightbulb } from "lucide-react";
 import { getPrediction } from "./actions";
 import { downtimeIncidents } from "@/lib/data";
 import React from "react";
