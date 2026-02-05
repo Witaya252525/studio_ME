@@ -23,12 +23,13 @@ const renderCustomizedLabel = ({
   cx,
   cy,
   midAngle,
-  innerRadius,
   outerRadius,
+  status,
+  count,
   percent,
 }: any) => {
   const RADIAN = Math.PI / 180;
-  const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
+  const radius = outerRadius + 25;
   const x = cx + radius * Math.cos(-midAngle * RADIAN);
   const y = cy + radius * Math.sin(-midAngle * RADIAN);
 
@@ -40,12 +41,12 @@ const renderCustomizedLabel = ({
     <text
       x={x}
       y={y}
-      fill="hsl(var(--primary-foreground))"
-      textAnchor="middle"
+      fill="hsl(var(--foreground))"
+      textAnchor={x > cx ? "start" : "end"}
       dominantBaseline="central"
-      className="text-xs font-bold"
+      className="text-xs"
     >
-      {`${(percent * 100).toFixed(0)}%`}
+      {`${status} (${count})`}
     </text>
   );
 };
@@ -99,7 +100,7 @@ export function ProjectStatusChart({ data }: ProjectStatusChartProps) {
       <CardContent className="flex-1 pb-0">
         <ChartContainer
           config={chartConfig}
-          className="mx-auto aspect-square max-h-[300px]"
+          className="mx-auto aspect-square max-h-[350px]"
         >
           <PieChart>
             <Tooltip
@@ -110,10 +111,10 @@ export function ProjectStatusChart({ data }: ProjectStatusChartProps) {
               data={chartData}
               dataKey="count"
               nameKey="status"
-              innerRadius={60}
               strokeWidth={5}
               labelLine={false}
               label={renderCustomizedLabel}
+              outerRadius={80}
             >
               {chartData.map((entry) => (
                 <Cell
