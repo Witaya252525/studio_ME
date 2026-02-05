@@ -146,7 +146,7 @@ export function ProjectCard({
             <div>
               <p className="text-xs text-muted-foreground mb-1">Before</p>
               <div className="grid grid-cols-2 gap-1">
-                {project.picturesBefore.slice(0, 4).map((src, i) => (
+                {project.picturesBefore.slice(0, 2).map((src, i) => (
                   <div key={i} className="overflow-hidden rounded-md aspect-video">
                     <Image
                       src={src}
@@ -163,7 +163,7 @@ export function ProjectCard({
             <div>
               <p className="text-xs text-muted-foreground mb-1">After</p>
               <div className="grid grid-cols-2 gap-1">
-                {project.picturesAfter.slice(0, 4).map((src, i) => (
+                {project.picturesAfter.slice(0, 2).map((src, i) => (
                   <div key={i} className="overflow-hidden rounded-md aspect-video">
                     <Image
                       src={src}
