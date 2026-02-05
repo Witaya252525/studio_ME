@@ -3,6 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
+import * as React from "react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -52,19 +53,24 @@ export function ProjectForm({ project, onFinish }: ProjectFormProps) {
   const { toast } = useToast();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
-    defaultValues: project ? {
-        machineName: project.machineName,
-        category: project.category,
-        description: project.description,
-        status: project.status,
-        newProgressUpdate: '',
-    } : {
-      machineName: "",
-      category: "",
-      description: "",
-      status: "Design Phase",
+    defaultValues: {
+      machineName: project?.machineName || "",
+      category: project?.category || "",
+      description: project?.description || "",
+      status: project?.status || "Design Phase",
+      newProgressUpdate: '',
     },
   });
+
+  React.useEffect(() => {
+    form.reset({
+      machineName: project?.machineName || "",
+      category: project?.category || "",
+      description: project?.description || "",
+      status: project?.status || "Design Phase",
+      newProgressUpdate: "",
+    });
+  }, [project, form]);
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     toast({
