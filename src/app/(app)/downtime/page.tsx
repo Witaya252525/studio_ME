@@ -25,6 +25,7 @@ import {
 } from "@/components/ui/dialog";
 import Image from "next/image";
 import { z } from "zod";
+import { Input } from "@/components/ui/input";
 
 const statusConfig: Record<
   DowntimeStatus,
@@ -39,6 +40,7 @@ const statusConfig: Record<
 export default function DowntimePage() {
   const [incidents, setIncidents] = React.useState<DowntimeIncident[]>(initialIncidents);
   const [isCreateDialogOpen, setCreateDialogOpen] = React.useState(false);
+  const [machineFilter, setMachineFilter] = React.useState("");
 
   const handleAddIncident = (values: z.infer<typeof formSchema>) => {
     const { pictureBefore, pictureAfter, ...otherValues } = values;
@@ -52,27 +54,39 @@ export default function DowntimePage() {
     setCreateDialogOpen(false);
   };
 
+  const filteredIncidents = incidents.filter((incident) =>
+    incident.machineType.toLowerCase().includes(machineFilter.toLowerCase())
+  );
+
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <h2 className="text-2xl font-bold tracking-tight">Downtime Records</h2>
-        <Dialog open={isCreateDialogOpen} onOpenChange={setCreateDialogOpen}>
-          <DialogTrigger asChild>
-            <Button>
-              <PlusCircle className="mr-2 h-4 w-4" />
-              Record Incident
-            </Button>
-          </DialogTrigger>
-          <DialogContent className="sm:max-w-2xl">
-            <DialogHeader>
-              <DialogTitle>Record New Downtime Incident</DialogTitle>
-              <DialogDescription>
-                Fill out the form below to log a new machine breakdown.
-              </DialogDescription>
-            </DialogHeader>
-            <DowntimeForm onFinish={handleAddIncident} />
-          </DialogContent>
-        </Dialog>
+        <div className="flex items-center gap-2">
+          <Input
+            placeholder="Filter by machine..."
+            value={machineFilter}
+            onChange={(e) => setMachineFilter(e.target.value)}
+            className="w-full md:w-64"
+          />
+          <Dialog open={isCreateDialogOpen} onOpenChange={setCreateDialogOpen}>
+            <DialogTrigger asChild>
+              <Button>
+                <PlusCircle className="mr-2 h-4 w-4" />
+                Record Incident
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-2xl">
+              <DialogHeader>
+                <DialogTitle>Record New Downtime Incident</DialogTitle>
+                <DialogDescription>
+                  Fill out the form below to log a new machine breakdown.
+                </DialogDescription>
+              </DialogHeader>
+              <DowntimeForm onFinish={handleAddIncident} />
+            </DialogContent>
+          </Dialog>
+        </div>
       </div>
 
       <div className="rounded-lg border shadow-sm">
@@ -87,7 +101,7 @@ export default function DowntimePage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {incidents.map((incident) => (
+            {filteredIncidents.map((incident) => (
               <TableRow key={incident.id}>
                 <TableCell>{incident.date}</TableCell>
                 <TableCell>
@@ -109,7 +123,7 @@ export default function DowntimePage() {
                         data-ai-hint="machine breakdown"
                       />
                     </DialogTrigger>
-                    <DialogContent className="max-w-md p-2">
+                    <DialogContent className="max-w-md p-2 sm:max-w-[40vw]">
                       <DialogHeader>
                         <DialogTitle className="sr-only">Before Maintenance</DialogTitle>
                         <DialogDescription className="sr-only">Image of {incident.machineType} on Line {incident.lineNumber} before maintenance.</DialogDescription>
@@ -134,7 +148,7 @@ export default function DowntimePage() {
                         data-ai-hint="machine repaired"
                       />
                     </DialogTrigger>
-                    <DialogContent className="max-w-md p-2">
+                    <DialogContent className="max-w-md p-2 sm:max-w-[40vw]">
                       <DialogHeader>
                         <DialogTitle className="sr-only">After Maintenance</DialogTitle>
                         <DialogDescription className="sr-only">Image of {incident.machineType} on Line {incident.lineNumber} after maintenance.</DialogDescription>
