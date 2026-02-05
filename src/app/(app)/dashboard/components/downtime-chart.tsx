@@ -32,7 +32,7 @@ export function DowntimeChart({ data }: DowntimeChartProps) {
   const chartConfig = {
     count: {
       label: "Incidents",
-      color: "hsl(var(--primary))",
+      color: "hsl(var(--chart-1))",
     },
   };
 
