@@ -46,7 +46,7 @@ const renderCustomizedLabel = ({
       dominantBaseline="central"
       className="text-xs"
     >
-      {`${status} (${count})`}
+      {`${status} (${count}, ${(percent * 100).toFixed(0)}%)`}
     </text>
   );
 };
