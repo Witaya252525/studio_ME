@@ -1,5 +1,5 @@
 "use client";
-import { Pie, PieChart, Tooltip } from "recharts";
+import { Pie, PieChart, Tooltip, Cell } from "recharts";
 import {
   Card,
   CardContent,
@@ -18,6 +18,38 @@ import type { ImprovementProject } from "@/lib/types";
 interface ProjectStatusChartProps {
   data: ImprovementProject[];
 }
+
+const renderCustomizedLabel = ({
+  cx,
+  cy,
+  midAngle,
+  innerRadius,
+  outerRadius,
+  percent,
+}: any) => {
+  const RADIAN = Math.PI / 180;
+  const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
+  const x = cx + radius * Math.cos(-midAngle * RADIAN);
+  const y = cy + radius * Math.sin(-midAngle * RADIAN);
+
+  if (percent < 0.05) {
+    return null;
+  }
+
+  return (
+    <text
+      x={x}
+      y={y}
+      fill="hsl(var(--primary-foreground))"
+      textAnchor="middle"
+      dominantBaseline="central"
+      className="text-xs font-bold"
+    >
+      {`${(percent * 100).toFixed(0)}%`}
+    </text>
+  );
+};
+
 
 export function ProjectStatusChart({ data }: ProjectStatusChartProps) {
   const chartData = data.reduce((acc, project) => {
@@ -80,7 +112,16 @@ export function ProjectStatusChart({ data }: ProjectStatusChartProps) {
               nameKey="status"
               innerRadius={60}
               strokeWidth={5}
-            />
+              labelLine={false}
+              label={renderCustomizedLabel}
+            >
+              {chartData.map((entry) => (
+                <Cell
+                  key={`cell-${entry.status}`}
+                  fill={chartConfig[entry.status as keyof typeof chartConfig]?.color}
+                />
+              ))}
+            </Pie>
             <ChartLegend
               content={<ChartLegendContent nameKey="status" />}
               className="-translate-y-2 flex-wrap gap-2 [&>*]:basis-1/4 [&>*]:justify-center"
