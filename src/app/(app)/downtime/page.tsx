@@ -91,6 +91,10 @@ export default function DowntimePage() {
                       />
                     </DialogTrigger>
                     <DialogContent className="max-w-4xl p-2">
+                      <DialogHeader>
+                        <DialogTitle className="sr-only">Before Maintenance</DialogTitle>
+                        <DialogDescription className="sr-only">Image of {incident.machineType} on Line {incident.lineNumber} before maintenance.</DialogDescription>
+                      </DialogHeader>
                       <Image
                         src={incident.pictureBeforeUrl}
                         alt="Before"
@@ -112,6 +116,10 @@ export default function DowntimePage() {
                       />
                     </DialogTrigger>
                     <DialogContent className="max-w-4xl p-2">
+                      <DialogHeader>
+                        <DialogTitle className="sr-only">After Maintenance</DialogTitle>
+                        <DialogDescription className="sr-only">Image of {incident.machineType} on Line {incident.lineNumber} after maintenance.</DialogDescription>
+                      </DialogHeader>
                       <Image
                         src={incident.pictureAfterUrl}
                         alt="After"
