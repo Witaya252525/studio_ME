@@ -28,7 +28,17 @@ const formSchema = z.object({
   date: z.string().refine((val) => !isNaN(Date.parse(val)), {
     message: "A valid date is required.",
   }),
-  lineNumber: z.coerce.number().min(1, "Line number must be at least 1."),
+  lineNumber: z.coerce
+    .number()
+    .refine(
+      (val) =>
+        (val >= 101 && val <= 115) ||
+        (val >= 202 && val <= 215) ||
+        (val >= 601 && val <= 616),
+      {
+        message: "Line number must be in ranges 101-115, 202-215, or 601-616.",
+      }
+    ),
   machineType: z.string().min(1, "Machine type is required."),
   rootCause: z.string().min(1, "Root cause is required."),
   status: z.enum(["Open", "Monitoring", "By-pass", "Closed"]),
@@ -42,7 +52,7 @@ export function DowntimeForm() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       date: new Date().toISOString().split("T")[0],
-      lineNumber: 1,
+      lineNumber: 101,
       machineType: "",
       rootCause: "",
       status: "Open",
