@@ -38,6 +38,7 @@ export const formSchema = z.object({
   category: z.string().min(1, "Category is required."),
   description: z.string().min(1, "Description is required."),
   status: z.enum(projectStatus),
+  newProgressUpdate: z.string().optional(),
   picturesBefore: z.any().optional(),
   picturesAfter: z.any().optional(),
 });
@@ -56,6 +57,7 @@ export function ProjectForm({ project, onFinish }: ProjectFormProps) {
         category: project.category,
         description: project.description,
         status: project.status,
+        newProgressUpdate: '',
     } : {
       machineName: "",
       category: "",
@@ -141,6 +143,21 @@ export function ProjectForm({ project, onFinish }: ProjectFormProps) {
             </FormItem>
           )}
         />
+        {project && (
+            <FormField
+                control={form.control}
+                name="newProgressUpdate"
+                render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>Add Progress Update</FormLabel>
+                        <FormControl>
+                            <Textarea placeholder="Add a new update..." {...field} />
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                )}
+            />
+        )}
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <FormField
             control={form.control}

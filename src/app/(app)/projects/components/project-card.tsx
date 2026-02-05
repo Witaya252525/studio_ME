@@ -60,7 +60,6 @@ export function ProjectCard({
     onDelete: (projectId: string) => void;
     onEdit: (project: ImprovementProject) => void;
 }) {
-  const lastProgress = project.progress[project.progress.length - 1];
   const { toast } = useToast();
   const [editDialogOpen, setEditDialogOpen] = React.useState(false);
   const [deleteDialogOpen, setDeleteDialogOpen] = React.useState(false);
@@ -75,8 +74,17 @@ export function ProjectCard({
   };
 
   const handleEditFinish = (values: z.infer<typeof formSchema>) => {
-    const { picturesBefore, picturesAfter, ...otherValues } = values;
-    onEdit({ ...project, ...otherValues });
+    const { picturesBefore, picturesAfter, newProgressUpdate, ...otherValues } = values;
+    
+    const updatedProgress = [...project.progress];
+    if (newProgressUpdate && newProgressUpdate.trim() !== '') {
+        updatedProgress.push({
+            date: new Date().toISOString().split('T')[0],
+            details: newProgressUpdate,
+        });
+    }
+
+    onEdit({ ...project, ...otherValues, progress: updatedProgress });
     setEditDialogOpen(false);
   };
 
@@ -181,11 +189,17 @@ export function ProjectCard({
         </div>
 
         <div>
-          <h4 className="text-sm font-semibold mb-2">Latest Update</h4>
-          {lastProgress ? (
-            <p className="text-sm text-muted-foreground">
-              <span className="font-medium text-foreground">{lastProgress.date}:</span> {lastProgress.details}
-            </p>
+          <h4 className="text-sm font-semibold mb-2">Progress Updates</h4>
+          {project.progress.length > 0 ? (
+            <ul className="list-disc space-y-1 pl-5 text-sm text-muted-foreground">
+              {[...project.progress]
+                .reverse()
+                .map((update, index) => (
+                  <li key={index}>
+                    <span className="font-medium text-foreground">{update.date}:</span> {update.details}
+                  </li>
+                ))}
+            </ul>
           ) : (
             <p className="text-sm text-muted-foreground">No progress updates yet.</p>
           )}
