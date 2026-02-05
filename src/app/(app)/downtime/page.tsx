@@ -22,14 +22,14 @@ import {
 } from "@/components/ui/dialog";
 import Image from "next/image";
 
-const statusVariant: Record<
+const statusConfig: Record<
   DowntimeStatus,
-  "default" | "secondary" | "destructive" | "outline"
+  { variant: "default" | "secondary" | "destructive" | "outline"; className?: string }
 > = {
-  Open: "destructive",
-  Closed: "default",
-  Monitoring: "secondary",
-  "By-pass": "outline",
+  Open: { variant: "destructive" },
+  Closed: { variant: "default", className: "bg-green-500 hover:bg-green-500/90" },
+  Monitoring: { variant: "secondary", className: "bg-yellow-500 hover:bg-yellow-500/90" },
+  "By-pass": { variant: "outline" },
 };
 
 export default function DowntimePage() {
@@ -123,7 +123,10 @@ export default function DowntimePage() {
                   </Dialog>
                 </TableCell>
                 <TableCell className="text-right">
-                  <Badge variant={statusVariant[incident.status]}>
+                  <Badge
+                    variant={statusConfig[incident.status].variant}
+                    className={statusConfig[incident.status].className}
+                  >
                     {incident.status}
                   </Badge>
                 </TableCell>
