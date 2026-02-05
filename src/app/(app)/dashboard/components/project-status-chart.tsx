@@ -10,8 +10,6 @@ import {
 import {
   ChartContainer,
   ChartTooltipContent,
-  ChartLegend,
-  ChartLegendContent,
 } from "@/components/ui/chart";
 import type { ImprovementProject } from "@/lib/types";
 
@@ -115,6 +113,7 @@ export function ProjectStatusChart({ data }: ProjectStatusChartProps) {
               labelLine={false}
               label={renderCustomizedLabel}
               outerRadius={80}
+              innerRadius={40}
             >
               {chartData.map((entry) => (
                 <Cell
@@ -123,10 +122,6 @@ export function ProjectStatusChart({ data }: ProjectStatusChartProps) {
                 />
               ))}
             </Pie>
-            <ChartLegend
-              content={<ChartLegendContent nameKey="status" />}
-              className="-translate-y-2 flex-wrap gap-2 [&>*]:basis-1/4 [&>*]:justify-center"
-            />
           </PieChart>
         </ChartContainer>
       </CardContent>
