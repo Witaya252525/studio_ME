@@ -1,4 +1,7 @@
+'use client';
+
 import Image from "next/image";
+import * as React from "react";
 import {
   Card,
   CardContent,
@@ -10,14 +13,34 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+    AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+} from "@/components/ui/dialog"
+import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Progress } from "@/components/ui/progress";
 import type { ImprovementProject, ProjectStatus } from "@/lib/types";
 import { MoreHorizontal, Edit, Trash2 } from "lucide-react";
+import { ProjectForm } from "./project-form";
+import { useToast } from "@/hooks/use-toast";
 
 const statusColorMap: Record<ProjectStatus, string> = {
   "On going": "bg-blue-500",
@@ -29,6 +52,19 @@ const statusColorMap: Record<ProjectStatus, string> = {
 
 export function ProjectCard({ project }: { project: ImprovementProject }) {
   const lastProgress = project.progress[project.progress.length - 1];
+  const { toast } = useToast();
+  const [editDialogOpen, setEditDialogOpen] = React.useState(false);
+  const [deleteDialogOpen, setDeleteDialogOpen] = React.useState(false);
+
+  const handleDelete = () => {
+    console.log("Deleting project:", project.id);
+    toast({
+        title: "Project Deleted",
+        description: `Project "${project.machineName}" has been deleted.`,
+    });
+    setDeleteDialogOpen(false);
+    // In a real app, you'd call an API to delete the project and update the UI.
+  };
 
   return (
     <Card>
@@ -46,12 +82,45 @@ export function ProjectCard({ project }: { project: ImprovementProject }) {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem>
-                <Edit className="mr-2 h-4 w-4" /> Edit Project
-              </DropdownMenuItem>
-              <DropdownMenuItem className="text-destructive">
-                <Trash2 className="mr-2 h-4 w-4" /> Delete Project
-              </DropdownMenuItem>
+                <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
+                    <DialogTrigger asChild>
+                        <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+                            <Edit className="mr-2 h-4 w-4" /> Edit Project
+                        </DropdownMenuItem>
+                    </DialogTrigger>
+                    <DialogContent className="sm:max-w-3xl">
+                        <DialogHeader>
+                            <DialogTitle>Edit Improvement Project</DialogTitle>
+                            <DialogDescription>
+                                Update the details for your project.
+                            </DialogDescription>
+                        </DialogHeader>
+                        <ProjectForm project={project} onFinish={() => setEditDialogOpen(false)} />
+                    </DialogContent>
+                </Dialog>
+
+                <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+                    <AlertDialogTrigger asChild>
+                        <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="text-destructive hover:text-destructive-foreground focus:text-destructive-foreground">
+                            <Trash2 className="mr-2 h-4 w-4" /> Delete Project
+                        </DropdownMenuItem>
+                    </AlertDialogTrigger>
+                    <AlertDialogContent>
+                        <AlertDialogHeader>
+                        <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                        <AlertDialogDescription>
+                            This action cannot be undone. This will permanently delete the project
+                            "{project.machineName}".
+                        </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                        <AlertDialogAction onClick={handleDelete} className="bg-destructive hover:bg-destructive/90">
+                            Delete
+                        </AlertDialogAction>
+                        </AlertDialogFooter>
+                    </AlertDialogContent>
+                </AlertDialog>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>

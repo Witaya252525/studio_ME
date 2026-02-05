@@ -23,7 +23,7 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import { ProjectStatus } from "@/lib/types";
+import { ImprovementProject, ProjectStatus } from "@/lib/types";
 
 const projectStatus: [ProjectStatus, ...ProjectStatus[]] = [
     "Design Phase",
@@ -42,11 +42,21 @@ const formSchema = z.object({
   picturesAfter: z.any().optional(),
 });
 
-export function ProjectForm() {
+interface ProjectFormProps {
+    project?: ImprovementProject;
+    onFinish?: () => void;
+}
+
+export function ProjectForm({ project, onFinish }: ProjectFormProps) {
   const { toast } = useToast();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
+    defaultValues: project ? {
+        machineName: project.machineName,
+        category: project.category,
+        description: project.description,
+        status: project.status,
+    } : {
       machineName: "",
       category: "",
       description: "",
@@ -57,9 +67,12 @@ export function ProjectForm() {
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
     toast({
-      title: "Project Created",
-      description: "The new improvement project has been successfully saved.",
+      title: project ? "Project Updated" : "Project Created",
+      description: `The project "${values.machineName}" has been successfully saved.`,
     });
+    if (onFinish) {
+        onFinish();
+    }
   }
 
   return (
@@ -158,7 +171,7 @@ export function ProjectForm() {
         </div>
 
         <div className="flex justify-end pt-4">
-          <Button type="submit">Save Project</Button>
+          <Button type="submit">{project ? "Save Changes" : "Save Project"}</Button>
         </div>
       </form>
     </Form>
