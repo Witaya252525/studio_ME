@@ -33,7 +33,7 @@ const projectStatus: [ProjectStatus, ...ProjectStatus[]] = [
     "Implement",
 ];
 
-const formSchema = z.object({
+export const formSchema = z.object({
   machineName: z.string().min(1, "Machine name is required."),
   category: z.string().min(1, "Category is required."),
   description: z.string().min(1, "Description is required."),
@@ -44,7 +44,7 @@ const formSchema = z.object({
 
 interface ProjectFormProps {
     project?: ImprovementProject;
-    onFinish?: () => void;
+    onFinish?: (values: z.infer<typeof formSchema>) => void;
 }
 
 export function ProjectForm({ project, onFinish }: ProjectFormProps) {
@@ -71,7 +71,7 @@ export function ProjectForm({ project, onFinish }: ProjectFormProps) {
       description: `The project "${values.machineName}" has been successfully saved.`,
     });
     if (onFinish) {
-        onFinish();
+        onFinish(values);
     }
   }
 

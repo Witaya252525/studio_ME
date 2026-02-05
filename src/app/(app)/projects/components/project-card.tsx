@@ -39,8 +39,9 @@ import {
 } from "@/components/ui/dropdown-menu";
 import type { ImprovementProject, ProjectStatus } from "@/lib/types";
 import { MoreHorizontal, Edit, Trash2 } from "lucide-react";
-import { ProjectForm } from "./project-form";
+import { ProjectForm, formSchema } from "./project-form";
 import { useToast } from "@/hooks/use-toast";
+import { z } from "zod";
 
 const statusColorMap: Record<ProjectStatus, string> = {
   "On going": "bg-blue-500",
@@ -50,20 +51,33 @@ const statusColorMap: Record<ProjectStatus, string> = {
   "Design Phase": "bg-purple-500",
 };
 
-export function ProjectCard({ project }: { project: ImprovementProject }) {
+export function ProjectCard({ 
+    project,
+    onDelete,
+    onEdit
+}: { 
+    project: ImprovementProject,
+    onDelete: (projectId: string) => void;
+    onEdit: (project: ImprovementProject) => void;
+}) {
   const lastProgress = project.progress[project.progress.length - 1];
   const { toast } = useToast();
   const [editDialogOpen, setEditDialogOpen] = React.useState(false);
   const [deleteDialogOpen, setDeleteDialogOpen] = React.useState(false);
 
   const handleDelete = () => {
-    console.log("Deleting project:", project.id);
+    onDelete(project.id);
     toast({
         title: "Project Deleted",
         description: `Project "${project.machineName}" has been deleted.`,
     });
     setDeleteDialogOpen(false);
-    // In a real app, you'd call an API to delete the project and update the UI.
+  };
+
+  const handleEditFinish = (values: z.infer<typeof formSchema>) => {
+    const { picturesBefore, picturesAfter, ...otherValues } = values;
+    onEdit({ ...project, ...otherValues });
+    setEditDialogOpen(false);
   };
 
   return (
@@ -95,7 +109,7 @@ export function ProjectCard({ project }: { project: ImprovementProject }) {
                                 Update the details for your project.
                             </DialogDescription>
                         </DialogHeader>
-                        <ProjectForm project={project} onFinish={() => setEditDialogOpen(false)} />
+                        <ProjectForm project={project} onFinish={handleEditFinish} />
                     </DialogContent>
                 </Dialog>
 
