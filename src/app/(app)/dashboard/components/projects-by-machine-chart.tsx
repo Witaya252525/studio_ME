@@ -109,7 +109,6 @@ export function ProjectsByMachineChart({ data }: ProjectsByMachineChartProps) {
               labelLine={false}
               label={renderCustomizedLabel}
               outerRadius={80}
-              innerRadius={40}
             >
                 {chartData.map((entry, index) => (
                     <Cell key={`cell-${entry.machineName}`} fill={barColors[index % barColors.length]} />

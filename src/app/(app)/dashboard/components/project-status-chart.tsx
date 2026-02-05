@@ -113,7 +113,6 @@ export function ProjectStatusChart({ data }: ProjectStatusChartProps) {
               labelLine={false}
               label={renderCustomizedLabel}
               outerRadius={80}
-              innerRadius={40}
             >
               {chartData.map((entry) => (
                 <Cell
