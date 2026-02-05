@@ -23,6 +23,8 @@ export default function ProjectsPage() {
     React.useState<ImprovementProject[]>(initialProjects);
   const [isCreateDialogOpen, setCreateDialogOpen] = React.useState(false);
   const [machineFilter, setMachineFilter] = React.useState("");
+  const [currentPage, setCurrentPage] = React.useState(1);
+  const projectsPerPage = 20;
 
   const handleDeleteProject = (projectId: string) => {
     setProjects(projects.filter((p) => p.id !== projectId));
@@ -49,6 +51,7 @@ export default function ProjectsPage() {
     };
     setProjects([newProject, ...projects]);
     setCreateDialogOpen(false);
+    setCurrentPage(1);
   };
 
   const handleEditProject = (updatedProject: ImprovementProject) => {
@@ -57,9 +60,25 @@ export default function ProjectsPage() {
     );
   };
 
+  const handleFilterChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setMachineFilter(e.target.value);
+    setCurrentPage(1);
+  };
+
   const filteredProjects = projects.filter((project) =>
     project.machineName.toLowerCase().includes(machineFilter.toLowerCase())
   );
+
+  const totalPages = Math.ceil(filteredProjects.length / projectsPerPage);
+  const indexOfLastProject = currentPage * projectsPerPage;
+  const indexOfFirstProject = indexOfLastProject - projectsPerPage;
+  const currentProjects = filteredProjects.slice(indexOfFirstProject, indexOfLastProject);
+
+  const handlePageChange = (page: number) => {
+    if (page > 0 && page <= totalPages) {
+      setCurrentPage(page);
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -71,7 +90,7 @@ export default function ProjectsPage() {
           <Input
             placeholder="Filter by machine..."
             value={machineFilter}
-            onChange={(e) => setMachineFilter(e.target.value)}
+            onChange={handleFilterChange}
             className="w-full md:w-64"
           />
           <Dialog open={isCreateDialogOpen} onOpenChange={setCreateDialogOpen}>
@@ -95,7 +114,7 @@ export default function ProjectsPage() {
       </div>
 
       <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3">
-        {filteredProjects.map((project) => (
+        {currentProjects.map((project) => (
           <ProjectCard
             key={project.id}
             project={project}
@@ -104,6 +123,29 @@ export default function ProjectsPage() {
           />
         ))}
       </div>
+      {totalPages > 1 && (
+        <div className="flex items-center justify-end space-x-2 py-4">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => handlePageChange(currentPage - 1)}
+            disabled={currentPage === 1}
+          >
+            Previous
+          </Button>
+          <span className="text-sm text-muted-foreground">
+            Page {currentPage} of {totalPages}
+          </span>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => handlePageChange(currentPage + 1)}
+            disabled={currentPage === totalPages}
+          >
+            Next
+          </Button>
+        </div>
+      )}
     </div>
   );
 }
