@@ -1,5 +1,8 @@
+"use client";
+
+import * as React from "react";
 import { Button } from "@/components/ui/button";
-import { downtimeIncidents } from "@/lib/data";
+import { downtimeIncidents as initialIncidents } from "@/lib/data";
 import {
   Table,
   TableBody,
@@ -9,9 +12,9 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import type { DowntimeStatus } from "@/lib/types";
+import type { DowntimeIncident, DowntimeStatus } from "@/lib/types";
 import { PlusCircle } from "lucide-react";
-import { DowntimeForm } from "./components/downtime-form";
+import { DowntimeForm, formSchema } from "./components/downtime-form";
 import {
   Dialog,
   DialogContent,
@@ -21,6 +24,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import Image from "next/image";
+import { z } from "zod";
 
 const statusConfig: Record<
   DowntimeStatus,
@@ -33,11 +37,26 @@ const statusConfig: Record<
 };
 
 export default function DowntimePage() {
+  const [incidents, setIncidents] = React.useState<DowntimeIncident[]>(initialIncidents);
+  const [isCreateDialogOpen, setCreateDialogOpen] = React.useState(false);
+
+  const handleAddIncident = (values: z.infer<typeof formSchema>) => {
+    const { pictureBefore, pictureAfter, ...otherValues } = values;
+    const newIncident: DowntimeIncident = {
+      id: `INC${Date.now()}`,
+      ...otherValues,
+      pictureBeforeUrl: "https://picsum.photos/seed/new-before/300/200",
+      pictureAfterUrl: "https://picsum.photos/seed/new-after/300/200",
+    };
+    setIncidents([newIncident, ...incidents]);
+    setCreateDialogOpen(false);
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h2 className="text-2xl font-bold tracking-tight">Downtime Records</h2>
-        <Dialog>
+        <Dialog open={isCreateDialogOpen} onOpenChange={setCreateDialogOpen}>
           <DialogTrigger asChild>
             <Button>
               <PlusCircle className="mr-2 h-4 w-4" />
@@ -51,7 +70,7 @@ export default function DowntimePage() {
                 Fill out the form below to log a new machine breakdown.
               </DialogDescription>
             </DialogHeader>
-            <DowntimeForm />
+            <DowntimeForm onFinish={handleAddIncident} />
           </DialogContent>
         </Dialog>
       </div>
@@ -68,7 +87,7 @@ export default function DowntimePage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {downtimeIncidents.map((incident) => (
+            {incidents.map((incident) => (
               <TableRow key={incident.id}>
                 <TableCell>{incident.date}</TableCell>
                 <TableCell>
@@ -90,7 +109,7 @@ export default function DowntimePage() {
                         data-ai-hint="machine breakdown"
                       />
                     </DialogTrigger>
-                    <DialogContent className="max-w-lg p-2">
+                    <DialogContent className="max-w-md p-2">
                       <DialogHeader>
                         <DialogTitle className="sr-only">Before Maintenance</DialogTitle>
                         <DialogDescription className="sr-only">Image of {incident.machineType} on Line {incident.lineNumber} before maintenance.</DialogDescription>
@@ -115,7 +134,7 @@ export default function DowntimePage() {
                         data-ai-hint="machine repaired"
                       />
                     </DialogTrigger>
-                    <DialogContent className="max-w-lg p-2">
+                    <DialogContent className="max-w-md p-2">
                       <DialogHeader>
                         <DialogTitle className="sr-only">After Maintenance</DialogTitle>
                         <DialogDescription className="sr-only">Image of {incident.machineType} on Line {incident.lineNumber} after maintenance.</DialogDescription>

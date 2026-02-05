@@ -24,7 +24,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 
-const formSchema = z.object({
+export const formSchema = z.object({
   date: z.string().refine((val) => !isNaN(Date.parse(val)), {
     message: "A valid date is required.",
   }),
@@ -46,7 +46,11 @@ const formSchema = z.object({
   pictureAfter: z.any().optional(),
 });
 
-export function DowntimeForm() {
+interface DowntimeFormProps {
+    onFinish?: (values: z.infer<typeof formSchema>) => void;
+}
+
+export function DowntimeForm({ onFinish }: DowntimeFormProps) {
   const { toast } = useToast();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -60,11 +64,13 @@ export function DowntimeForm() {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
     toast({
       title: "Incident Recorded",
       description: "The new downtime incident has been successfully saved.",
     });
+    if (onFinish) {
+        onFinish(values);
+    }
   }
 
   return (
