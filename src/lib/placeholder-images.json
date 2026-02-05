@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "proj-before-1",
+      "description": "A conveyor belt system before maintenance.",
+      "imageUrl": "https://images.unsplash.com/photo-1701328778019-e95dedbf5346?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb252ZXlvciUyMGJlbHR8ZW58MHx8fHwxNzcwMTgzMDUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "conveyor belt"
+    },
+    {
+      "id": "proj-before-2",
+      "description": "A robotic arm in a factory setting before upgrades.",
+      "imageUrl": "https://images.unsplash.com/photo-1667123113124-0980f3214baa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cm9ib3RpYyUyMGFybXxlbnwwfHx8fDE3NzAyODk4ODd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "robotic arm"
+    },
+    {
+      "id": "proj-after-1",
+      "description": "A well-maintained and clean conveyor belt system.",
+      "imageUrl": "https://images.unsplash.com/photo-1576666735065-b24beb27b939?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxmYWN0b3J5JTIwbWFjaGluZXxlbnwwfHx8fDE3NzAyODA2NzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "factory machine"
+    },
+    {
+      "id": "proj-after-2",
+      "description": "An upgraded and efficient robotic arm in operation.",
+      "imageUrl": "https://images.unsplash.com/photo-1735494033690-c74aa2641fb9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3ZWxkaW5nJTIwcm9ib3R8ZW58MHx8fHwxNzcwMjg5ODg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "welding robot"
+    },
+    {
+      "id": "incident-before-1",
+      "description": "A broken gear in a machine.",
+      "imageUrl": "https://images.unsplash.com/photo-1726947147360-9f224687178e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxicm9rZW4lMjBnZWFyfGVufDB8fHx8MTc3MDIyODI4N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "broken gear"
+    },
+    {
+      "id": "incident-after-1",
+      "description": "A new, installed gear replacing the broken one.",
+      "imageUrl": "https://images.unsplash.com/photo-1631278063933-e1d7ea312b7a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxuZXclMjBnZWFyfGVufDB8fHx8MTc3MDI4OTg4N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "new gear"
+    }
+  ]
 }
