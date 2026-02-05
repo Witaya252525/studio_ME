@@ -63,7 +63,7 @@ export default function DowntimePage() {
               <TableHead>Date</TableHead>
               <TableHead>Machine</TableHead>
               <TableHead>Root Cause</TableHead>
-              <TableHead>Images</TableHead>
+              <TableHead>รูปภาพ</TableHead>
               <TableHead className="text-right">Status</TableHead>
             </TableRow>
           </TableHeader>
@@ -79,8 +79,48 @@ export default function DowntimePage() {
                 </TableCell>
                 <TableCell>{incident.rootCause}</TableCell>
                 <TableCell className="flex gap-2">
-                    <Image src={incident.pictureBeforeUrl} alt="Before" width={60} height={40} className="rounded-md" data-ai-hint="machine breakdown" />
-                    <Image src={incident.pictureAfterUrl} alt="After" width={60} height={40} className="rounded-md" data-ai-hint="machine repaired" />
+                  <Dialog>
+                    <DialogTrigger asChild>
+                      <Image
+                        src={incident.pictureBeforeUrl}
+                        alt="Before"
+                        width={60}
+                        height={40}
+                        className="cursor-pointer rounded-md object-cover transition-opacity hover:opacity-80"
+                        data-ai-hint="machine breakdown"
+                      />
+                    </DialogTrigger>
+                    <DialogContent className="max-w-4xl p-2">
+                      <Image
+                        src={incident.pictureBeforeUrl}
+                        alt="Before"
+                        width={1200}
+                        height={800}
+                        className="h-auto w-full rounded-lg"
+                      />
+                    </DialogContent>
+                  </Dialog>
+                  <Dialog>
+                    <DialogTrigger asChild>
+                      <Image
+                        src={incident.pictureAfterUrl}
+                        alt="After"
+                        width={60}
+                        height={40}
+                        className="cursor-pointer rounded-md object-cover transition-opacity hover:opacity-80"
+                        data-ai-hint="machine repaired"
+                      />
+                    </DialogTrigger>
+                    <DialogContent className="max-w-4xl p-2">
+                      <Image
+                        src={incident.pictureAfterUrl}
+                        alt="After"
+                        width={1200}
+                        height={800}
+                        className="h-auto w-full rounded-lg"
+                      />
+                    </DialogContent>
+                  </Dialog>
                 </TableCell>
                 <TableCell className="text-right">
                   <Badge variant={statusVariant[incident.status]}>
