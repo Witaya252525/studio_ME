@@ -10,9 +10,7 @@ import {
 import { improvementProjects } from "@/lib/data";
 import { PlusCircle } from "lucide-react";
 import { ProjectCard } from "./components/project-card";
-
-// A placeholder for the project form component
-const ProjectForm = () => <p>Project form will be here.</p>;
+import { ProjectForm } from "./components/project-form";
 
 export default function ProjectsPage() {
   return (
@@ -35,10 +33,7 @@ export default function ProjectsPage() {
                 Detail the plan for machine or process improvement.
               </DialogDescription>
             </DialogHeader>
-            {/* Project form will be integrated here */}
-            <div className="py-8 text-center text-muted-foreground">
-              Project creation form coming soon.
-            </div>
+            <ProjectForm />
           </DialogContent>
         </Dialog>
       </div>
